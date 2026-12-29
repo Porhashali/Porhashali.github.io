@@ -359,6 +359,8 @@ const DATA=[
 ["Jatiya",8,"English","Revision Test 3"],
 ["Jatiya",8,"English","Lesson 16: From a Railway Carriage (Poem)"]
 ];
+// Subjects with more than one book. Chapter name for these rows: "Beehive::Chapter name"
+const BOOKS={"9|English":["Beehive","Moments"]};
 const $=id=>document.getElementById(id);
 function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
 function box(title){const d=el("details");d.append(el("summary",title));return d}
@@ -370,8 +372,16 @@ for(const [key,name] of [["Jatiya","Assam Jatiya Bidyalay"],["SEBA","SEBA Board"
     for(const sub of SUBJECTS){
       const sd=box(sub),chapters={};
       for(const [b,cl,su,ch,q,a] of DATA)if((!b||b===key)&&cl===c&&su===sub){chapters[ch]??=[];if(q)chapters[ch].push([q,a]);}
-      for(const [ch,list] of Object.entries(chapters)){const h=box(ch);h.append(...list.map(([q,a])=>qa(q,a)));if(!list.length)h.append(el("small","Questions and answers coming soon."));sd.append(h)}
-      if(!Object.keys(chapters).length)sd.append(el("small","Chapters coming soon."));
+      const books={};
+      for(const bk of BOOKS[c+"|"+sub]||[]){books[bk]=box(bk);sd.append(books[bk])}
+      for(const [ch,list] of Object.entries(chapters)){
+        const [bk,title]=ch.split("::"),h=box(title||ch);
+        h.append(...list.map(([q,a])=>qa(q,a)));
+        if(!list.length)h.append(el("small","Questions and answers coming soon."));
+        (books[bk]||sd).append(h);
+      }
+      for(const d of Object.values(books))if(d.children.length<2)d.append(el("small","Chapters coming soon."));
+      if(!Object.keys(chapters).length&&!Object.keys(books).length)sd.append(el("small","Chapters coming soon."));
       cd.append(sd);
     }
     grid.append(cd);
@@ -382,7 +392,7 @@ $("q").addEventListener("input",()=>{
   const words=$("q").value.toLowerCase().split(/\s+/).filter(Boolean);
   $("boards").hidden=words.length>0;
   const hits=words.length?DATA.filter(r=>r[4]&&words.every(w=>r.slice(2).join(" ").toLowerCase().includes(w))):[];
-  $("res").replaceChildren(...hits.map(([b,c,su,ch,q,a])=>{const d=qa(q,a);d.append(el("small",`Class ${c} · ${su} · ${ch}`));return d}));
+  $("res").replaceChildren(...hits.map(([b,c,su,ch,q,a])=>{const d=qa(q,a);d.append(el("small",`Class ${c} · ${su} · ${ch.replace("::"," · ")}`));return d}));
   if(words.length&&!hits.length)$("res").append(el("p","No questions found."));
 });
 </script>
