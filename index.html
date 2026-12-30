@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free textbook questions and answers for Assam Jatiya Bidyalay and SEBA students, classes 1 to 10.">
+<link rel="canonical" href="https://porhashali.github.io/porhashali-website/">
 <title>Porhashali - পঢ়াশালি</title>
 <meta name="claude:search" content="Porhashali is a free study help website for Assam Jatiya Bidyalay and SEBA students of classes 1 to 10. Students open a class, then a subject and chapter to read questions and answers, or search by keyword. Navy and light blue layout.">
 <style>
@@ -27,6 +29,12 @@ summary,p.a{white-space:pre-line}
 .grid>details[open]{grid-column:1/-1} @media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #res details{margin-bottom:8px} small{display:block;color:#566a86} p.a{font-weight:400;margin:8px 0 0}</style>
 <section id="classes"><input id="q" type="search" placeholder="Search question or chapter" aria-label="Search"><div id="res"></div><div id="boards"></div></section>
+<!--chapters-->
+<section id="chapters" style="text-align:left"><h2 style="text-align:center">Chapter-wise Question Answers</h2>
+<details><summary>Class 8 English (Assam Jatiya Bidyalay)</summary><p><a href="class-8-english-lesson-1-essence-of-etiquette.html">Lesson 1: Essence of Etiquette – Question Answer</a></p><p><a href="class-8-english-lesson-2-a-day-at-the-living-root-bridge.html">Lesson 2: A Day at the Living Root Bridge – Question Answer</a></p><p><a href="class-8-english-lesson-3-the-arrow-and-the-song-poem.html">Lesson 3: The Arrow and the Song (Poem) – Question Answer</a></p><p><a href="class-8-english-lesson-4-grandfathers-wish.html">Lesson 4: Grandfather’s Wish – Question Answer</a></p><p><a href="class-8-english-revision-test-1.html">Revision Test 1 – Question Answer</a></p><p><a href="class-8-english-lesson-5-the-garden-of-reflection.html">Lesson 5: The Garden of Reflection – Question Answer</a></p><p><a href="class-8-english-lesson-6-life-poem.html">Lesson 6: Life (Poem) – Question Answer</a></p><p><a href="class-8-english-lesson-7-a-precious-gift.html">Lesson 7: A Precious Gift – Question Answer</a></p><p><a href="class-8-english-lesson-8-embracing-differences.html">Lesson 8: Embracing Differences – Question Answer</a></p><p><a href="class-8-english-revision-test-2.html">Revision Test 2 – Question Answer</a></p><p><a href="class-8-english-lesson-9-a-book-is-like-poem.html">Lesson 9: A Book is Like (Poem) – Question Answer</a></p><p><a href="class-8-english-lesson-10-my-ramayana-days.html">Lesson 10: My Ramayana Days – Question Answer</a></p><p><a href="class-8-english-lesson-11-springtime-splendour.html">Lesson 11: Springtime Splendour – Question Answer</a></p><p><a href="class-8-english-lesson-12-the-human-seasons-poem.html">Lesson 12: The Human Seasons (Poem) – Question Answer</a></p></details>
+<details><summary>Class 9 English · Beehive (Assam Jatiya Bidyalay and SEBA)</summary><p><a href="class-9-english-beehive-1-the-fun-they-had.html">1. The Fun They Had – Question Answer</a></p><p><a href="class-9-english-beehive-the-road-not-taken-poem.html">The Road Not Taken (Poem) – Question Answer</a></p><p><a href="class-9-english-beehive-2-the-sound-of-music.html">2. The Sound of Music – Question Answer</a></p></details>
+</section>
+<!--/chapters-->
 <style>#about{background:#e8f0fa;padding:20px 14px} footer{background:#14335a;color:#fff;padding:18px}</style>
 <div id="about"><h2>About Porhashali</h2><p>Porhashali is a learning platform created to help students of Assam learn better with free educational resources.</p><p><small>More chapters and answers are being added.</small></p></div>
 <footer>© 2026 Porhashali. All Rights Reserved.</footer>
@@ -36,13 +44,6 @@ summary,p.a{white-space:pre-line}
 const BOARDS={SEBA:"SEBA (ASSEB)",Jatiya:"Assam Jatiya Bidyalay"};
 const SUBJECTS=["English","Assamese","Hindi","Mathematics","General Science","Social Science"];
 const DATA=[
-["",1,"English","Alphabet","Which letters are the vowels?","A, E, I, O and U."],
-["",2,"Mathematics","Addition","8 + 7 = ?","15"],
-["",3,"Assamese","বৰ্ণমালা","অসমীয়া বৰ্ণমালাৰ প্ৰথম স্বৰবৰ্ণটো কি?","অ"],
-["",5,"Hindi","व्याकरण","'सूरज' के दो पर्यायवाची शब्द लिखिए।","सूर्य और रवि।"],
-["",6,"Mathematics","Fractions","What is a fraction?","A number that shows one or more equal parts of a whole. For example, 3/4."],
-["",7,"General Science","Nutrition in Plants","What is photosynthesis?","The process by which green plants make food from carbon dioxide and water using sunlight and chlorophyll. Oxygen is released."],
-["",8,"Social Science","Constitution","When did the Constitution of India come into force?","On 26 January 1950."],
 ["",9,"English","Beehive::1. The Fun They Had","I. 1. How old are Margie and Tommy?","Answer: Margie is eleven years old and Tommy is thirteen years old."],
 ["",9,"English","Beehive::1. The Fun They Had","I. 2. What did Margie write in her diary?","Answer: Margie wrote, \"Today Tommy found a real book!\""],
 ["",9,"English","Beehive::1. The Fun They Had","I. 3. Had Margie ever seen a book before?","Answer: No, Margie had never seen a real book before."],
@@ -227,8 +228,6 @@ const DATA=[
 ["",9,"English","Moments::8. A House Is Not a Home"],
 ["",9,"English","Moments::9. The Accidental Tourist"],
 ["",9,"English","Moments::10. The Beggar"],
-["",9,"General Science","Laws of Motion","State Newton's first law of motion.","A body stays at rest, or in uniform motion in a straight line, unless an unbalanced force acts on it."],
-["",10,"English","Grammar","Change to passive: Ram writes a letter.","A letter is written by Ram."],
 ["Jatiya",8,"English","Lesson 1: Essence of Etiquette","What is etiquette?","Etiquette is good behaviour which makes a human being different from animals."],
 ["Jatiya",8,"English","Lesson 1: Essence of Etiquette","Where is the word \"etiquette\" derived from and what does it mean?","It is derived from a French word. It means \"ticket\" or \"label\"."],
 ["Jatiya",8,"English","Lesson 1: Essence of Etiquette","Why is etiquette important?","It helps a person earn respect and appreciation in society."],
